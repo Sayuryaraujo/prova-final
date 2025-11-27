@@ -80,29 +80,3 @@ JOIN Aluno ON Locacao.id_aluno = Aluno.id
 JOIN Equipamento ON Locacao.id_equipamento = Equipamento.id
 ORDER BY Locacao.data_locacao DESC;
 
-SELECT 
-    Aluno.nome,
-    Aluno.turma,
-    Equipamento.nome AS equipamento,
-    Locacao.data_locacao
-FROM Locacao
-JOIN Aluno ON Locacao.id_aluno = Aluno.id
-JOIN Equipamento ON Locacao.id_equipamento = Equipamento.id
-WHERE Locacao.data_devolucao IS NULL;
-
-SELECT 
-    Aluno.nome,
-    Aluno.turma,
-    COUNT(Locacao.id) AS total_locacoes
-FROM Aluno
-LEFT JOIN Locacao ON Locacao.id_aluno = Aluno.id
-GROUP BY Aluno.id, Aluno.nome, Aluno.turma;
-
-SELECT 
-    Equipamento.nome,
-    Equipamento.categoria,
-    COUNT(Locacao.id) AS vezes_emprestado
-FROM Equipamento
-LEFT JOIN Locacao ON Locacao.id_equipamento = Equipamento.id
-GROUP BY Equipamento.id, Equipamento.nome, Equipamento.categoria
-ORDER BY vezes_emprestado DESC;
