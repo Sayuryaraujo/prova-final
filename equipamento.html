@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Equipamentos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Sistema de Esporte Equipamentos</h1>
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="equipamentos.html">Equipamentos</a>
+        <a href="aluno.html">Alunos</a>
+        <a href="locacao.html">Locações</a>
+    </nav>
+</header>
+
+<div class="container">
+
+    <h2>Cadastro de Equipamento</h2>
+    <form>
+        <label>Nome:</label><br>
+        <input type="text" required><br><br>
+
+        <label>Categoria:</label><br>
+        <input type="text" required><br><br>
+
+        <label>Quantidade em estoque:</label><br>
+        <input type="number" required><br><br>
+
+        <button type="submit">Cadastrar</button>
+    </form>
+
+    <h2>Equipamentos Cadastrados</h2>
+    <table>
+        <tr>
+            <th>ID</th><th>Nome</th><th>Categoria</th><th>Quantidade</th><th>Vezes Locado</th>
+        </tr>
+        <tr><td>1</td><td>Bola de Futebol</td><td>Bolas</td><td>10</td><td>1</td></tr>
+        <tr><td>2</td><td>Bola de Basquete</td><td>Bolas</td><td>6</td><td>1</td></tr>
+        <tr><td>3</td><td>Cone de Treinamento</td><td>Acessórios</td><td>25</td><td>1</td></tr>
+        <tr><td>4</td><td>Coletes Esportivos</td><td>Vestuário</td><td>30</td><td>1</td></tr>
+        <tr><td>5</td><td>Rede de Vôlei</td><td>Redes</td><td>3</td><td>0</td></tr>
+    </table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+}
+
+header {
+    background: #17111c;
+    padding: 20px;
+    color: #fff;
+    text-align: center;
+}
+
+nav a {
+    margin: 0 15px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container {
+    width: 90%;
+    margin: auto;
+    padding: 20px;
+    background: white;
+    margin-top: 30px;
+    border-radius: 8px;
+}
+
+h1, h2 {
+    color: #000101;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+table, th, td {
+    border: 1px solid #ccc;
+}
+
+th {
+    background: #111315;
+    color: white;
+    padding: 8px;
+    text-align: left;
+}
+
+td {
+    padding: 8px;
+}
+
+form {
+    margin-top: 15px;
+    margin-bottom: 25px;
+}
+
+input, select {
+    width: 50%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #0f1215;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #0f1417;
+}
+
+.box {
+    width: 30%;
+    display: inline-block;
+    margin: 15px;
+    padding: 20px;
+    background: #445b69;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.box a {
+    text-decoration: none;
+    color: #070d12;
+    font-weight: bold;
+    font-size: 18px;
+}

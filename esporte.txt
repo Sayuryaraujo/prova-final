@@ -1,0 +1,108 @@
+
+
+CREATE DATABASE IF NOT EXISTS esporte;
+USE esporte;
+
+CREATE TABLE IF NOT EXISTS Aluno (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    turma VARCHAR(20) NOT NULL
+);
+
+INSERT INTO Aluno (nome, turma) VALUES
+('Maria Oliveira', '7A'),
+('João Silva', '8B'),
+('Ana Santos', '9A'),
+('Pedro Carvalho', '6C');
+
+
+CREATE TABLE IF NOT EXISTS Equipamento (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    nome VARCHAR(100) NOT NULL,
+    categoria VARCHAR(50),
+    quantidade INT NOT NULL
+);
+
+INSERT INTO Equipamento (nome, categoria, quantidade) VALUES
+('Bola de Futebol', 'Bolas', 10),
+('Bola de Basquete', 'Bolas', 6),
+('Cone de Treinamento', 'Acessórios', 25),
+('Coletes Esportivos', 'Vestuário', 30),
+('Rede de Vôlei', 'Redes', 3);
+
+CREATE TABLE IF NOT EXISTS Locacao (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    data_locacao DATE NOT NULL,
+    data_devolucao DATE,
+    id_aluno INT NOT NULL,
+    id_equipamento INT NOT NULL,
+    FOREIGN KEY (id_aluno) REFERENCES Aluno(id),
+    FOREIGN KEY (id_equipamento) REFERENCES Equipamento(id)
+);
+
+INSERT INTO Locacao (data_locacao, data_devolucao, id_aluno, id_equipamento) VALUES
+('2025-03-10', '2025-03-10', 1, 1),   -- Maria devolveu bola de futebol
+('2025-03-11', NULL, 2, 3),          -- João não devolveu cones
+('2025-03-12', '2025-03-12', 3, 4),  -- Ana devolveu coletes
+('2025-03-13', NULL, 4, 2);          -- Pedro não devolveu bola de basquete
+
+SELECT 
+    Aluno.nome,
+    Aluno.turma,
+    Equipamento.nome AS equipamento,
+    Locacao.data_locacao,
+    Locacao.data_devolucao
+FROM Locacao
+JOIN Aluno ON Locacao.id_aluno = Aluno.id
+JOIN Equipamento ON Locacao.id_equipamento = Equipamento.id;
+
+SELECT 
+    Equipamento.id,
+    Equipamento.nome,
+    Equipamento.categoria,
+    Equipamento.quantidade -
+        (SELECT COUNT(*) 
+         FROM Locacao 
+         WHERE Locacao.id_equipamento = Equipamento.id
+         AND Locacao.data_devolucao IS NULL
+        ) AS quantidade_disponivel
+FROM Equipamento;
+
+SELECT 
+    Locacao.id,
+    Aluno.nome,
+    Aluno.turma,
+    Equipamento.nome AS equipamento,
+    Locacao.data_locacao,
+    Locacao.data_devolucao
+FROM Locacao
+JOIN Aluno ON Locacao.id_aluno = Aluno.id
+JOIN Equipamento ON Locacao.id_equipamento = Equipamento.id
+ORDER BY Locacao.data_locacao DESC;
+
+SELECT 
+    Aluno.nome,
+    Aluno.turma,
+    Equipamento.nome AS equipamento,
+    Locacao.data_locacao
+FROM Locacao
+JOIN Aluno ON Locacao.id_aluno = Aluno.id
+JOIN Equipamento ON Locacao.id_equipamento = Equipamento.id
+WHERE Locacao.data_devolucao IS NULL;
+
+SELECT 
+    Aluno.nome,
+    Aluno.turma,
+    COUNT(Locacao.id) AS total_locacoes
+FROM Aluno
+LEFT JOIN Locacao ON Locacao.id_aluno = Aluno.id
+GROUP BY Aluno.id, Aluno.nome, Aluno.turma;
+
+SELECT 
+    Equipamento.nome,
+    Equipamento.categoria,
+    COUNT(Locacao.id) AS vezes_emprestado
+FROM Equipamento
+LEFT JOIN Locacao ON Locacao.id_equipamento = Equipamento.id
+GROUP BY Equipamento.id, Equipamento.nome, Equipamento.categoria
+ORDER BY vezes_emprestado DESC;
